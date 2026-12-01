@@ -871,3 +871,10 @@
 .trust-item:hover svg{opacity:1}
 @media(max-width:960px){.trust-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:520px){.trust{padding:56px 18px}.trust-grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+
+/* ===== Keynotes portrait: WebGL scroll bend ===== */
+.pw-kn-gl{will-change:transform;position:relative;z-index:2;width:100%;max-width:390px;display:flex;justify-content:center;align-items:flex-end}
+.pw-kn-gl .pw-kn-portrait{max-height:500px}
+.pw-gl-canvas{position:absolute;pointer-events:none;filter:drop-shadow(0 18px 28px rgba(14,59,67,.22))}
+.pw-kn-gl.gl-ready .pw-kn-portrait{opacity:0 !important;animation:none !important}
+.pw-kn-stage.is-visible .pw-gl-canvas{animation:pwPortraitRise .85s var(--ease) both}
