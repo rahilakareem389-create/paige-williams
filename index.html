@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dr. Paige Williams — Leadership Thinker, Author &amp; Keynote Speaker</title>
+  <meta name="description" content="Dr. Paige Williams — systems thinker, leadership strategist, researcher and author. Keynotes and advisory work on leadership in moments that matter." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <style>
+  :root{
+    --ivory:#F1F8F6; --ivory-2:#DCEFE8; --slate:#0E3B43; --slate-soft:#4B6B70;
+    --bronze:#1FA187; --bronze-deep:#147C68; --white:#FFFFFF; --mint:#BFE6DA;
+    --serif:"Fraunces", Georgia, "Times New Roman", serif;
+    --sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{margin:0}
+  body{background:var(--ivory);color:var(--slate);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.6}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+
+  .nav{max-width:1280px;margin:0 auto;padding:28px clamp(20px,5vw,64px);display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{font-family:var(--serif);font-size:1.35rem;letter-spacing:.01em;text-decoration:none}
+  .brand span{color:var(--bronze)}
+  .nav ul{list-style:none;display:flex;gap:36px;margin:0;padding:0;font-size:.9rem;font-weight:500}
+  .nav ul a{text-decoration:none;position:relative;padding-bottom:4px}
+  .nav ul a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--bronze);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+  .nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+  .nav .cta-sm{font-size:.85rem;font-weight:600;text-decoration:none;border:1px solid var(--slate);padding:10px 20px;border-radius:999px;transition:all .3s var(--ease)}
+  .nav .cta-sm:hover{background:var(--slate);color:var(--ivory)}
+
+  .hero{position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;width:780px;height:780px;right:-220px;top:-160px;border-radius:50%;
+    background:radial-gradient(circle,rgba(31,161,135,.18) 0%,rgba(31,161,135,0) 65%);pointer-events:none}
+  .hero-inner{position:relative;max-width:1280px;margin:0 auto;padding:clamp(32px,6vw,72px) clamp(20px,5vw,64px) clamp(48px,6vw,88px);
+    display:grid;grid-template-columns:55fr 45fr;gap:clamp(32px,5vw,80px);align-items:center}
+
+  .eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--bronze-deep);margin:0 0 28px}
+  .eyebrow::before{content:"";width:40px;height:1px;background:var(--bronze)}
+
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,5.6vw,5rem);line-height:1.02;letter-spacing:-.02em;margin:0 0 22px}
+  h1 em{font-style:italic;color:var(--bronze)}
+
+  .sub{font-family:var(--serif);font-size:clamp(1.15rem,1.8vw,1.45rem);font-style:italic;color:var(--slate-soft);margin:0 0 30px;display:flex;align-items:center;gap:14px}
+  .sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--bronze);flex:none}
+
+  .intro{font-size:clamp(1rem,1.15vw,1.08rem);max-width:600px;margin:0 0 16px;color:var(--slate)}
+  .intro strong{font-weight:600}
+  .more{font-size:.98rem;max-width:580px;margin:0 0 40px;color:var(--slate-soft)}
+
+  .actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--sans);font-weight:600;font-size:.95rem;text-decoration:none;
+    padding:17px 30px;border-radius:999px;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .35s var(--ease),color .35s var(--ease)}
+  .btn svg{width:18px;height:18px;transition:transform .35s var(--ease)}
+  .btn-primary{background:var(--slate);color:var(--ivory);box-shadow:0 10px 28px -12px rgba(14,59,67,.55)}
+  .btn-primary:hover{background:var(--bronze-deep);transform:translateY(-2px);box-shadow:0 18px 36px -14px rgba(20,124,104,.55)}
+  .btn-primary:hover svg{transform:translateX(4px)}
+  .btn-secondary{color:var(--slate);border:1px solid rgba(14,59,67,.25);background:transparent}
+  .btn-secondary:hover{border-color:var(--bronze);color:var(--bronze-deep);background:rgba(255,255,255,.6)}
+  .btn:focus-visible,.nav a:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+
+  .portrait-wrap{position:relative;justify-self:end;width:100%;max-width:500px}
+  .shape-blob{position:absolute;inset:-6% -8% -4% -6%;z-index:0;background:linear-gradient(140deg,var(--mint),#E6F4EF 70%);border-radius:58% 42% 55% 45% / 45% 55% 45% 55%;animation:morph 14s ease-in-out infinite}
+  .shape-ring{position:absolute;z-index:0;width:120px;height:120px;top:-30px;left:-30px;border:1.5px solid var(--bronze);border-radius:50%;opacity:.45}
+  @keyframes morph{0%,100%{border-radius:58% 42% 55% 45% / 45% 55% 45% 55%}50%{border-radius:42% 58% 45% 55% / 55% 45% 55% 45%}}
+  .shape-block{position:absolute;right:-22px;bottom:-22px;width:46%;height:38%;background:var(--bronze);opacity:.14;border-radius:28px;z-index:0}
+  .shape-dots{position:absolute;left:-46px;bottom:80px;width:92px;height:92px;opacity:.5;
+    background-image:radial-gradient(var(--bronze) 1.4px,transparent 1.6px);background-size:14px 14px}
+  .frame{position:relative;z-index:1;aspect-ratio:4/5;border-radius:32px;overflow:hidden;background:linear-gradient(160deg,#E3F3EE,#BFE3D7);
+    box-shadow:0 40px 80px -40px rgba(14,59,67,.45),0 12px 24px -16px rgba(14,59,67,.25)}
+  .frame img{width:100%;height:100%;object-fit:cover;object-position:center 20%;transition:transform 1.2s var(--ease)}
+  .portrait-wrap:hover .frame img{transform:scale(1.035)}
+  .frame .placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:8%;gap:10px;text-align:center;color:var(--slate)}
+  .frame .placeholder b{font-family:var(--serif);font-weight:400;font-size:3.4rem;letter-spacing:.04em;color:var(--bronze-deep);line-height:1}
+  .frame .placeholder small{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--slate-soft)}
+  .frame.has-photo .placeholder{display:none}
+
+  .tag{position:absolute;z-index:5;top:-16px;right:28px;background:var(--slate);color:var(--ivory);border-radius:999px;padding:10px 18px;font-size:.74rem;font-weight:500;letter-spacing:.06em;
+    box-shadow:0 16px 32px -18px rgba(14,59,67,.6)}
+  .tag span{color:var(--bronze)}
+
+  .actor{position:absolute;z-index:4;bottom:-34px;left:0;width:262px;display:flex;flex-direction:column;align-items:center;transition-property:left;transition-timing-function:linear}
+  .fig{width:160px;pointer-events:none;transition:transform .25s var(--ease)}
+  .fig svg{width:100%;height:auto;display:block;overflow:visible;filter:drop-shadow(0 16px 18px rgba(14,59,67,.18))}
+  .fig .tb{transform-box:view-box}
+  .fig .torso{transform-origin:100px 380px;animation:breathe 3.6s ease-in-out infinite}
+  .fig .head{transform-origin:100px 150px}
+  .fig .legL{transform-origin:90px 250px;transform:rotate(-3deg)}.fig .legR{transform-origin:110px 250px;transform:rotate(3deg)}
+  .fig .armR{transform-origin:136px 166px;transform:rotate(-8deg)}.fig .foreR{transform-origin:136px 206px;transform:rotate(-10deg)}
+  .fig .armL{transform-origin:64px 166px;transform:rotate(8deg)}.fig .foreL{transform-origin:64px 206px;transform:rotate(10deg)}
+  .fig .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+  .fig .mouth{transform-box:fill-box;transform-origin:center;opacity:0}
+  .actor.talking .fig .smile{opacity:0}
+  .actor.talking .fig .mouth{opacity:1;animation:talk .26s ease-in-out infinite alternate}
+  .actor.present .fig .torso{animation:hype .62s ease-in-out infinite}
+  .actor.present .fig .armR{animation:hypeR .62s ease-in-out infinite}
+  .actor.present .fig .foreR{animation:hypeRf .62s ease-in-out infinite}
+  .actor.present .fig .armL,.actor.walking .fig .armL{transform:rotate(40deg)}
+  .actor.present .fig .foreL,.actor.walking .fig .foreL{transform:rotate(-118deg)}
+  .actor.present .fig .head{animation:nod .62s ease-in-out infinite}
+  .actor.walking .fig .torso{animation:catSway .9s ease-in-out infinite}
+  .actor.walking .fig .head{animation:catHead .9s ease-in-out infinite}
+  .actor.walking .fig .legL{animation:catL .9s ease-in-out infinite}
+  .actor.walking .fig .legR{animation:catR .9s ease-in-out infinite}
+  .actor.walking .fig .armR{animation:catArmR .9s ease-in-out infinite}
+  .actor.walking .fig .foreR{transform:rotate(-14deg)}
+  .actor.walking .bubble{opacity:0;transform:translateY(6px)}
+  .bubble{transition:opacity .35s var(--ease),transform .35s var(--ease)}
+  @keyframes catSway{0%,100%{transform:translate(-7px,0) rotate(-4.5deg)}25%{transform:translate(0,-7px) rotate(0)}50%{transform:translate(7px,0) rotate(4.5deg)}75%{transform:translate(0,-7px) rotate(0)}}
+  @keyframes catHead{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-5deg)}}
+  @keyframes catL{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-30deg)}}
+  @keyframes catR{0%,100%{transform:rotate(-30deg)}50%{transform:rotate(16deg)}}
+  @keyframes catArmR{0%,100%{transform:rotate(-34deg)}50%{transform:rotate(22deg)}}
+  @keyframes nod{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(4deg)}}
+  @keyframes hype{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-6px) rotate(1.5deg)}}
+  @keyframes hypeR{0%,100%{transform:rotate(-162deg)}50%{transform:rotate(-128deg)}}
+  @keyframes hypeRf{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(18deg)}}
+  @keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+  @keyframes talk{from{transform:scaleY(.4)}to{transform:scaleY(1.3)}}
+  .bubble{position:relative;width:100%;margin-bottom:14px;background:var(--white);border-radius:20px;padding:16px 18px 14px;
+    box-shadow:0 24px 48px -24px rgba(14,59,67,.45)}
+  .bubble::after{content:"";position:absolute;left:calc(50% - 9px);bottom:-9px;width:18px;height:18px;background:var(--white);transform:rotate(45deg);border-radius:3px}
+  .bubble .who{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .bubble .who b{font-family:var(--serif);font-weight:500;font-size:.95rem;color:var(--slate);white-space:nowrap}
+  .listen{display:inline-flex;align-items:center;gap:6px;border:0;cursor:pointer;background:var(--ivory-2);color:var(--bronze-deep);font:600 .72rem var(--sans);padding:6px 11px;border-radius:999px;transition:background .3s var(--ease),color .3s var(--ease)}
+  .listen:hover,.listen[aria-pressed="true"]{background:var(--bronze-deep);color:var(--white)}
+  .listen svg{width:14px;height:14px}
+  .bubble p{margin:0;min-height:3.9em;font-size:.88rem;line-height:1.45;color:var(--slate)}
+  .bubble p::after{content:"";display:inline-block;width:2px;height:1em;background:var(--bronze);margin-left:2px;vertical-align:-2px;animation:caret 1s steps(1) infinite}
+  .dots{display:flex;gap:6px;margin-top:10px}
+  .dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:var(--ivory-2);cursor:pointer;transition:all .3s var(--ease)}
+  .dots button.on{width:20px;border-radius:4px;background:var(--bronze)}
+  @keyframes caret{50%{opacity:0}}
+
+  .creds{position:relative;max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,64px) clamp(56px,7vw,96px)}
+  .creds-inner{background:var(--white);border-radius:24px;display:grid;grid-template-columns:repeat(3,1fr);box-shadow:0 30px 60px -44px rgba(14,59,67,.35);overflow:hidden}
+  .cred{padding:32px 36px;display:flex;gap:20px;align-items:flex-start;position:relative;transition:background .35s var(--ease)}
+  .cred + .cred::before{content:"";position:absolute;left:0;top:28px;bottom:28px;width:1px;background:rgba(14,59,67,.1)}
+  .cred:hover{background:#F6FBF9}
+  .cred .num{font-family:var(--serif);font-size:2.3rem;line-height:1;color:var(--bronze);flex:none;min-width:2.4ch}
+  .cred h3{margin:0 0 4px;font-family:var(--serif);font-weight:500;font-size:1.12rem;line-height:1.3}
+  .cred p{margin:0;font-size:.88rem;color:var(--slate-soft)}
+
+  .reveal{opacity:0;transform:translateY(18px);animation:rise .9s var(--ease) forwards}
+  .d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.25s}.d4{animation-delay:.35s}.d5{animation-delay:.45s}.d6{animation-delay:.55s}.d7{animation-delay:.35s}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.reveal,.shape-blob,.fig .torso{animation:none;opacity:1;transform:none} .actor{transition:none!important}}
+
+  @media (max-width:1080px){
+    .hero-inner{grid-template-columns:1fr 1fr}
+    .nav ul{gap:24px}
+    .actor{width:236px}.fig{width:136px}
+    .tag{right:20px}
+    .cred{padding:28px 26px}
+  }
+  @media (max-width:880px){ .nav ul{display:none} }
+
+  @media (max-width:760px){
+    .hero-inner{grid-template-columns:1fr;gap:56px}
+    .portrait-wrap{justify-self:center;max-width:400px;margin:0 auto}
+    .shape-ring{width:84px;height:84px;top:-18px;left:-18px}
+    .shape-block{right:-14px;bottom:-14px}
+    .shape-dots{display:none}
+    .actor{width:224px;bottom:-24px}.fig{width:118px}
+    .bubble{padding:13px 14px 12px}
+    .bubble .who b{font-size:.84rem}.listen{padding:5px 9px}
+    .tag{top:-14px;right:16px}
+    .actions .btn{flex:1 1 auto;justify-content:center}
+    .creds-inner{grid-template-columns:1fr}
+    .cred + .cred::before{left:28px;right:28px;top:0;bottom:auto;width:auto;height:1px}
+  }
+  </style>
+  <link rel="stylesheet" href="./sections.css" />
+</head>
+<body>
+
+<header>
+  <nav class="nav" aria-label="Primary">
+    <a href="#" class="brand">Paige Williams<span>.</span></a>
+    <ul>
+      <li><a href="#keynotes">Keynotes</a></li>
+      <li><a href="#advisory">Advisory</a></li>
+      <li><a href="#research">Research &amp; Books</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <a href="#contact" class="cta-sm">Enquire</a>
+  </nav>
+</header>
+
+<main>
+  <!-- EXISTING HERO SECTION (UNTOUCHED) -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow reveal d1">Leadership Thinker · Author · Keynote Speaker</p>
+        <h1 id="hero-title" class="reveal d2">Ideas That Change <em>What We See.</em></h1>
+        <p class="sub reveal d3">Leadership in Moments that Matter.</p>
+        <p class="intro reveal d4">Meet <strong>Dr. Paige Williams</strong> — a systems thinker, leadership strategist, researcher and author. With a PhD in Organisational Behaviour and over 25 years of leadership experience, she helps leaders and organisations understand complexity, navigate change and make better decisions when the stakes are high.</p>
+        <p class="more reveal d5">Through research, advisory work and keynote speaking, Paige brings powerful ideas and practical frameworks that help people see challenges differently and lead with greater clarity.</p>
+        <div class="actions reveal d6">
+          <a href="#keynotes" class="btn btn-primary">Explore Keynotes
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+          <a href="#about" class="btn btn-secondary">Meet Paige</a>
+        </div>
+      </div>
+
+      <div class="portrait-wrap reveal d7">
+        <div class="shape-blob" aria-hidden="true"></div>
+        <div class="shape-ring" aria-hidden="true"></div>
+        <div class="shape-block" aria-hidden="true"></div>
+        <div class="shape-dots" aria-hidden="true"></div>
+
+        <figure class="frame" id="portraitFrame" style="margin:0">
+          <img src="paige-williams.jpg" alt="Dr. Paige Williams" onerror="this.remove()" />
+          <div class="placeholder" aria-hidden="true"><b>PW</b><small>Official portrait</small></div>
+        </figure>
+
+        <div class="tag">Keynote <span>·</span> Advisory <span>·</span> Research</div>
+        <div class="actor" id="actor">
+          <div class="bubble" role="status" aria-live="polite">
+            <div class="who"><b>Dr. Paige Williams</b>
+              <button class="listen" id="listenBtn" type="button" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"></path></svg>
+                <span>Listen</span></button>
+            </div>
+            <p id="sayText"></p>
+            <div class="dots" id="sayDots"></div>
+          </div>
+          <div class="fig" aria-hidden="true">
+            <svg viewBox="0 0 200 400" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F9D6B8"></stop><stop offset="1" stop-color="#EEB48D"></stop></linearGradient><linearGradient id="hr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A4E26"></stop><stop offset="1" stop-color="#4A2512"></stop></linearGradient><linearGradient id="ct" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#E4F1ED"></stop></linearGradient><linearGradient id="pn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22A98C"></stop><stop offset="1" stop-color="#11705D"></stop></linearGradient><linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#D5E7E1"></stop></linearGradient><radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".45"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></radialGradient><radialGradient id="ir" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#B57A3C"></stop><stop offset="1" stop-color="#6B3E17"></stop></radialGradient></defs>
+              <ellipse cx="100" cy="384" rx="44" ry="6" fill="#0E3B43" opacity=".14"></ellipse>
+              <g class="torso tb">
+                <g class="armL tb">
+                  <line x1="64" y1="166" x2="64" y2="206" stroke="#CFE3DD" stroke-width="21" stroke-linecap="round"></line>
+                  <line x1="64" y1="166" x2="64" y2="206" stroke="#F3F8F6" stroke-width="18" stroke-linecap="round"></line>
+                  <g class="foreL tb">
+                    <line x1="64" y1="206" x2="64" y2="238" stroke="#CFE3DD" stroke-width="19" stroke-linecap="round"></line>
+                    <line x1="64" y1="206" x2="64" y2="238" stroke="#F3F8F6" stroke-width="16" stroke-linecap="round"></line>
+                    <rect x="56" y="236" width="16" height="5" rx="2.5" fill="#1FA187"></rect>
+                    <circle cx="64" cy="250" r="10" fill="#EEB48D"></circle>
+                  </g>
+                </g>
+                <g class="legL tb">
+                  <path d="M80 244 h21 l-2 98 h-17 Z" fill="url(#pn)"></path>
+                  <rect x="82" y="338" width="17" height="9" rx="2" fill="#FFFFFF"></rect>
+                  <path d="M66 362 Q64 349 79 346 L97 346 Q105 348 105 359 L105 370 Q86 374 70 371 Q65 368 66 362 Z" fill="url(#sh)" stroke="#BFD6CF" stroke-width="1.4"></path>
+                  <path d="M66 367 Q86 373 105 369 L105 374 Q86 378 67 372 Z" fill="#1FA187"></path>
+                  <ellipse cx="76" cy="353" rx="6" ry="2.4" fill="#FFFFFF" opacity=".9"></ellipse>
+                  <path d="M86 350 l9 -1 M87 355 l9 -1" stroke="#0E3B43" stroke-width="1.5" stroke-linecap="round"></path>
+                </g>
+                <g class="legR tb">
+                  <path d="M99 244 h21 l-2 98 h-17 Z" fill="url(#pn)"></path>
+                  <rect x="101" y="338" width="17" height="9" rx="2" fill="#FFFFFF"></rect>
+                  <path d="M134 362 Q136 349 121 346 L103 346 Q95 348 95 359 L95 370 Q114 374 130 371 Q135 368 134 362 Z" fill="url(#sh)" stroke="#BFD6CF" stroke-width="1.4"></path>
+                  <path d="M134 367 Q114 373 95 369 L95 374 Q114 378 133 372 Z" fill="#1FA187"></path>
+                  <ellipse cx="124" cy="353" rx="6" ry="2.4" fill="#FFFFFF" opacity=".9"></ellipse>
+                  <path d="M114 350 l-9 -1 M113 355 l-9 -1" stroke="#0E3B43" stroke-width="1.5" stroke-linecap="round"></path>
+                </g>
+                <path d="M66 162 Q100 146 134 162 L138 254 L62 254 Z" fill="#1FA187"></path>
+                <path d="M90 152 L100 172 L110 152 Z" fill="#E9B08A"></path>
+                <path d="M62 160 Q74 150 90 150 L96 272 L56 267 Q54 212 62 160 Z" fill="url(#ct)" stroke="#CFE3DD" stroke-width="1.5"></path>
+                <path d="M138 160 Q126 150 110 150 L104 272 L144 267 Q146 212 138 160 Z" fill="url(#ct)" stroke="#CFE3DD" stroke-width="1.5"></path>
+                <path d="M90 150 L97 200 L82 176 Z" fill="#DCEBE6"></path>
+                <path d="M110 150 L103 200 L118 176 Z" fill="#DCEBE6"></path>
+                <rect x="65" y="218" width="21" height="17" rx="3" fill="none" stroke="#CFE3DD" stroke-width="1.6"></rect>
+                <rect x="69" y="208" width="3.5" height="14" rx="1.5" fill="#1FA187"></rect><rect x="74" y="210" width="3.5" height="12" rx="1.5" fill="#0E3B43"></rect>
+                <rect x="113" y="190" width="20" height="11" rx="2.5" fill="#0E3B43"></rect>
+                <rect x="116" y="194" width="10" height="2" rx="1" fill="#FFFFFF"></rect><circle cx="129.5" cy="195.5" r="1.6" fill="#1FA187"></circle>
+                <path d="M86 152 Q78 186 90 204 Q98 214 106 204 Q118 186 112 152" stroke="#24333A" stroke-width="3.4" fill="none" stroke-linecap="round"></path>
+                <path d="M98 210 Q98 228 112 234" stroke="#24333A" stroke-width="3.4" fill="none" stroke-linecap="round"></path>
+                <circle cx="116" cy="237" r="7" fill="#C7D3D6" stroke="#24333A" stroke-width="2.4"></circle>
+                <circle cx="116" cy="237" r="3" fill="#8FA2A8"></circle>
+                <g class="head tb">
+                  <rect x="90" y="134" width="20" height="22" rx="7" fill="#E9AD86"></rect>
+                  <circle cx="50" cy="104" r="12" fill="#EEB48D"></circle><circle cx="150" cy="104" r="12" fill="#EEB48D"></circle>
+                  <path d="M46 104 q4 -5 8 0 M146 104 q4 -5 8 0" stroke="#D9967A" stroke-width="2" fill="none" stroke-linecap="round"></path>
+                  <ellipse cx="100" cy="100" rx="50" ry="48" fill="url(#sk)"></ellipse>
+                  <path d="M50 98 Q44 52 84 40 L78 24 L96 36 L102 18 L112 36 L130 26 L126 44 Q158 58 150 98 Q146 74 128 64 Q122 80 100 72 Q84 84 70 72 Q56 82 50 98 Z" fill="url(#hr)"></path>
+                  <path d="M84 40 Q96 58 70 72 M112 36 Q120 56 100 72" stroke="#3A1C0C" stroke-width="1.6" fill="none" opacity=".5"></path>
+                  <path d="M92 30 Q110 34 124 46" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" opacity=".28"></path>
+                  <ellipse cx="84" cy="86" rx="30" ry="22" fill="url(#gl)"></ellipse>
+                  <path d="M68 80 q11 -7 22 -1 M110 79 q11 -6 22 1" stroke="#4A2512" stroke-width="4.2" fill="none" stroke-linecap="round"></path>
+                  <g class="eye"><ellipse cx="80" cy="101" rx="12.5" ry="14" fill="#FFFFFF"></ellipse><circle cx="81" cy="103" r="9.2" fill="url(#ir)"></circle><circle cx="81" cy="103" r="4.6" fill="#1A0F06"></circle><circle cx="84.5" cy="99" r="3" fill="#FFFFFF"></circle><circle cx="78" cy="107" r="1.4" fill="#FFFFFF"></circle></g>
+                  <g class="eye"><ellipse cx="120" cy="101" rx="12.5" ry="14" fill="#FFFFFF"></ellipse><circle cx="119" cy="103" r="9.2" fill="url(#ir)"></circle><circle cx="119" cy="103" r="4.6" fill="#1A0F06"></circle><circle cx="122.5" cy="99" r="3" fill="#FFFFFF"></circle><circle cx="116" cy="107" r="1.4" fill="#FFFFFF"></circle></g>
+                  <path d="M97 116 q3 3 6 0" stroke="#D08A6E" stroke-width="2.2" fill="none" stroke-linecap="round"></path>
+                  <ellipse cx="66" cy="120" rx="8.5" ry="5.5" fill="#F28C7F" opacity=".45"></ellipse><ellipse cx="134" cy="120" rx="8.5" ry="5.5" fill="#F28C7F" opacity=".45"></ellipse>
+                  <path class="smile" d="M88 126 q12 10 24 0" stroke="#8E3A2E" stroke-width="3.2" fill="none" stroke-linecap="round"></path>
+                  <ellipse class="mouth" cx="100" cy="129" rx="7" ry="4.5" fill="#8E3A2E"></ellipse>
+                </g>
+                <g class="armR tb">
+                  <line x1="136" y1="166" x2="136" y2="206" stroke="#CFE3DD" stroke-width="21" stroke-linecap="round"></line>
+                  <line x1="136" y1="166" x2="136" y2="206" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round"></line>
+                  <g class="foreR tb">
+                    <line x1="136" y1="206" x2="136" y2="238" stroke="#CFE3DD" stroke-width="19" stroke-linecap="round"></line>
+                    <line x1="136" y1="206" x2="136" y2="238" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"></line>
+                    <rect x="128" y="236" width="16" height="5" rx="2.5" fill="#1FA187"></rect>
+                    <circle cx="136" cy="250" r="10.5" fill="#F4C7A6"></circle>
+                    <line x1="136" y1="257" x2="136" y2="269" stroke="#F4C7A6" stroke-width="5.5" stroke-linecap="round"></line>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXISTING CREDENTIALS STRIP (UNTOUCHED) -->
+  <section class="creds" aria-label="Credentials">
+    <div class="creds-inner">
+      <div class="cred">
+        <div class="num">PhD</div>
+        <div><h3>Organisational Behaviour</h3><p>Research-grounded leadership insight</p></div>
+      </div>
+      <div class="cred">
+        <div class="num">25+</div>
+        <div><h3>Years of Leadership</h3><p>Experience across organisations and change</p></div>
+      </div>
+      <div class="cred">
+        <div class="num">
+          <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z"></path><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"></path></svg>
+        </div>
+        <div><h3>Honorary Fellow</h3><p>Centre for Wellbeing Science</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       NEW SECTION 1: KEYNOTES (#keynotes) — ANIMATED EDITORIAL SPOTLIGHT
+       =================================================================== -->
+  <section class="pw-keynotes-section" id="keynotes" aria-labelledby="keynotes-heading">
+    <div class="pw-wrap">
+      <div class="pw-kn-stage" id="knStage">
+        <div class="pw-kn-topbar">
+          <div class="pw-kn-badges">
+            <span class="pw-kn-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="8" />
+                <path d="M8 12h8M12 8v8" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="pw-kn-circle-badge">25+</span>
+          </div>
+          <span class="pw-kn-hashtag">#DrPaigeKeynotes</span>
+        </div>
+
+        <div class="pw-kn-grid">
+          <!-- Left Visual Anchor: Geometric Circles + HD Cutout -->
+          <div class="pw-kn-visual">
+            <div class="pw-kn-orb" aria-hidden="true"></div>
+            <div class="pw-kn-sweep" aria-hidden="true"></div>
+            <img
+              src="./assets/keynote-portrait.png"
+              alt="Executive leader reviewing keynote insights on mobile"
+              class="pw-kn-portrait"
+              loading="lazy"
+            />
+          </div>
+
+          <!-- Right Animated Headline + Keynote Lines -->
+          <div class="pw-kn-copy">
+            <div class="pw-kn-float pw-kn-float-top" aria-hidden="true">
+              <svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="15" cy="11" r="5" />
+                <path d="M6 28c0-5 4-8 9-8s9 3 9 8" />
+                <circle cx="29" cy="13" r="4" />
+                <path d="M24 26l8-7 5 4 7-9M38 14h6v6" />
+              </svg>
+            </div>
+
+            <div class="pw-kn-headline-box">
+              <h2 class="pw-kn-verb" id="keynotes-heading">Strengthen</h2>
+              <div class="pw-kn-pill" id="knPill">what leaders see</div>
+              <p class="pw-kn-sub" id="knSub">with <strong>Dr. Paige Williams’</strong> research-backed keynotes</p>
+            </div>
+
+            <!-- Interactive Animated Keynote Lines -->
+            <div class="pw-kn-lines" id="knLines" role="tablist" aria-label="Keynote Themes">
+              <button type="button" class="pw-kn-card is-active" data-kn="0" role="tab" aria-selected="true">
+                <span class="pw-kn-num">01</span>
+                <div class="pw-kn-text">
+                  <strong>Leadership in Moments That Matter</strong>
+                  <span>Practical mental models to help senior leaders think clearly under complexity, ambiguity, and pressure.</span>
+                </div>
+                <span class="pw-kn-progress"><i></i></span>
+              </button>
+
+              <button type="button" class="pw-kn-card" data-kn="1" role="tab" aria-selected="false">
+                <span class="pw-kn-num">02</span>
+                <div class="pw-kn-text">
+                  <strong>Systems Thinking &amp; Adaptive Change</strong>
+                  <span>Move beyond surface symptoms to align culture, psychology, and everyday decisions across organisations.</span>
+                </div>
+                <span class="pw-kn-progress"><i></i></span>
+              </button>
+
+              <button type="button" class="pw-kn-card" data-kn="2" role="tab" aria-selected="false">
+                <span class="pw-kn-num">03</span>
+                <div class="pw-kn-text">
+                  <strong>Wellbeing Science at Executive Scale</strong>
+                  <span>Evidence-based frameworks from the Centre for Wellbeing Science that sustain high-trust performance.</span>
+                </div>
+                <span class="pw-kn-progress"><i></i></span>
+              </button>
+            </div>
+
+            <div class="pw-kn-float pw-kn-float-bottom" aria-hidden="true">
+              <svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="15" cy="11" r="5" />
+                <path d="M6 28c0-5 4-8 9-8s9 3 9 8" />
+                <path d="M25 25l8-7 4 4 7-9M38 13h6v6" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Floating Pill (Reference Signature) -->
+        <div class="pw-kn-bottom-bar">
+          <a href="#about" class="pw-kn-bar-item">
+            <span aria-hidden="true">🌐</span>
+            <span>paige-williams.vercel.app</span>
+          </a>
+          <span class="pw-kn-bar-sep" aria-hidden="true"></span>
+          <a href="#contact" class="pw-kn-bar-item">
+            <span aria-hidden="true">✆</span>
+            <span>Book Keynote · Enquire Now</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       NEW SECTION 2: ABOUT (#about) — ORGANIC BLOB COLLAGE + HD DOCTOR
+       =================================================================== -->
+  <section class="pw-about-section" id="about" aria-labelledby="about-heading">
+    <div class="pw-wrap">
+      <div class="pw-about-grid">
+        <!-- Left Editorial Copy + Synced Pillars -->
+        <div class="pw-about-copy">
+          <p class="pw-about-eyebrow">About Dr. Paige Williams · Systems &amp; Wellbeing Science</p>
+          <h2 id="about-heading" class="pw-about-title">
+            Seeing beneath complexity to lead with <em>clarity &amp; care.</em>
+          </h2>
+          <p class="pw-about-lead">
+            Drawing on a PhD in Organisational Behaviour, 25+ years of executive leadership, and her appointment as Honorary Fellow at the Centre for Wellbeing Science, Dr. Paige Williams connects human science with real-world clinical and organisational decisions.
+          </p>
+
+          <div class="pw-about-pillars" id="aboutPillars">
+            <button type="button" class="pw-pillar is-active" data-pillar="behaviour">
+              <span class="pw-pillar-dot"></span>
+              <div>
+                <strong>Organisational Behaviour</strong>
+                <p>Diagnosing hidden cultural &amp; cognitive patterns before change initiatives stall.</p>
+              </div>
+            </button>
+
+            <button type="button" class="pw-pillar" data-pillar="wellbeing">
+              <span class="pw-pillar-dot"></span>
+              <div>
+                <strong>Wellbeing Science &amp; Care</strong>
+                <p>Evidence-backed leadership habits that protect human energy in high-stakes environments.</p>
+              </div>
+            </button>
+
+            <button type="button" class="pw-pillar" data-pillar="keynotes">
+              <span class="pw-pillar-dot"></span>
+              <div>
+                <strong>Advisory &amp; Keynotes</strong>
+                <p>Actionable frameworks for boards, healthcare leaders, and global conferences.</p>
+              </div>
+            </button>
+          </div>
+
+          <div class="pw-about-actions">
+            <a href="#contact" class="pw-btn-light">Invite Paige to Speak →</a>
+            <span class="pw-about-meta">PhD · 25+ Years · Honorary Fellow</span>
+          </div>
+        </div>
+
+        <!-- Right Organic Cutout Collage (Exact Style Matching 1st Reference + HD Doctor) -->
+        <div class="pw-collage-wrap">
+          <div class="pw-collage" id="aboutCollage">
+            <!-- Top-left organic blob -->
+            <button type="button" class="pw-blob pw-blob-tl is-active" data-pillar="behaviour" aria-label="Organisational Behaviour">
+              <svg viewBox="0 0 240 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M54 22C94 -2 172 18 214 58C248 90 226 144 176 164C126 184 36 186 14 142C-8 98 14 46 54 22Z" fill="currentColor" />
+              </svg>
+              <span class="pw-blob-txt">
+                <strong>SYSTEMS</strong>
+                <small>THINKING</small>
+              </span>
+            </button>
+
+            <!-- Tiny peeking accent blob -->
+            <svg class="pw-blob-peek" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 18C38 2 76 16 82 46C88 74 44 88 18 72C-2 58 -4 30 12 18Z" fill="#1FA187" />
+            </svg>
+
+            <!-- Center crisp white organic arch -->
+            <svg class="pw-arch-bg" viewBox="0 0 420 440" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M84 56C134 12 288 10 338 56C386 100 398 310 402 382C405 426 370 434 316 432C242 428 118 432 48 430C12 429 4 398 14 334C28 244 34 100 84 56Z" fill="#FFFFFF" />
+            </svg>
+
+            <!-- Full-HD Transparent Doctor Cutout with Stethoscope & Medical Instruments -->
+            <div class="pw-doctor-layer">
+              <img
+                src="./assets/doctor-about.png"
+                alt="Dr. Paige Williams healthcare and wellbeing specialist portrait with stethoscope and diagnostic instruments"
+                class="pw-doctor-img"
+                loading="lazy"
+              />
+            </div>
+
+            <!-- Mid-left pure white speech-bubble blob -->
+            <button type="button" class="pw-blob pw-blob-ml" data-pillar="wellbeing" aria-label="Wellbeing Science">
+              <svg viewBox="0 0 245 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M36 18C88 4 176 8 202 36C226 62 214 96 240 122C206 138 156 146 96 146C34 146 6 126 6 82C6 42 12 24 36 18Z" fill="currentColor" />
+              </svg>
+              <span class="pw-blob-txt pw-blob-txt-dark">
+                <strong>WELLBEING</strong>
+                <small>SCIENCE</small>
+              </span>
+            </button>
+
+            <!-- Bottom-right vibrant blob -->
+            <button type="button" class="pw-blob pw-blob-br" data-pillar="keynotes" aria-label="Advisory and Keynotes">
+              <svg viewBox="0 0 250 145" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M46 18C98 2 186 10 224 46C256 76 248 124 202 136C148 150 48 134 16 104C-12 76 4 30 46 18Z" fill="currentColor" />
+              </svg>
+              <span class="pw-blob-txt">
+                <strong>ADVISORY &amp;</strong>
+                <small>KEYNOTES</small>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       ADVISORY, RESEARCH & ENQUIRE (#advisory, #research, #contact)
+       =================================================================== -->
+  <section class="pw-compact-strip" id="advisory" aria-label="Advisory and Research">
+    <div class="pw-wrap">
+      <div class="pw-duo-grid">
+        <article class="pw-info-card">
+          <span class="pw-card-kicker">EXECUTIVE ADVISORY</span>
+          <h3>Navigating High-Stakes Change</h3>
+          <p>Bespoke board and leadership team advisory designed to turn organisational complexity into aligned action.</p>
+          <a href="#contact" class="pw-card-link">Discuss Advisory →</a>
+        </article>
+        <article class="pw-info-card" id="research">
+          <span class="pw-card-kicker">RESEARCH &amp; BOOKS</span>
+          <h3>Evidence Into Practical Frameworks</h3>
+          <p>Published insights on anti-fragile leadership, systems perception, and sustainable wellbeing science.</p>
+          <a href="#contact" class="pw-card-link">Request Reading List →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pw-contact-section" id="contact" aria-labelledby="contact-heading">
+    <div class="pw-wrap">
+      <div class="pw-contact-card">
+        <div class="pw-contact-copy">
+          <p class="pw-card-kicker">ENQUIRE</p>
+          <h2 id="contact-heading">Bring Dr. Paige Williams to your next event or leadership team.</h2>
+          <p>Share your upcoming conference date, advisory focus, or team challenge and we will respond within one business day.</p>
+        </div>
+        <form class="pw-contact-form" id="enquireForm">
+          <div class="pw-form-row">
+            <input type="text" id="enqName" required placeholder="Your Name" aria-label="Your Name" />
+            <input type="email" id="enqEmail" required placeholder="Email Address" aria-label="Email Address" />
+          </div>
+          <select id="enqTopic" aria-label="Enquiry Type">
+            <option value="Keynote Speaking">Keynote Speaking</option>
+            <option value="Executive Advisory">Executive Advisory</option>
+            <option value="Research & Media">Research &amp; Media</option>
+          </select>
+          <textarea id="enqMsg" rows="3" placeholder="Tell us about your event, audience, or timeline..."></textarea>
+          <button type="submit" class="pw-submit-btn">Send Enquiry →</button>
+          <p class="pw-form-status" id="enqStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pw-footer">
+  <div class="pw-wrap pw-footer-inner">
+    <span class="brand">Paige Williams<span>.</span></span>
+    <div class="pw-footer-links">
+      <a href="#keynotes">Keynotes</a>
+      <a href="#advisory">Advisory</a>
+      <a href="#research">Research &amp; Books</a>
+      <a href="#about">About</a>
+      <a href="#contact">Enquire</a>
+    </div>
+    <small>© 2026 Dr. Paige Williams. All rights reserved.</small>
+  </div>
+</footer>
+
+<script src="./app.js"></script>
+</body>
+</html>
