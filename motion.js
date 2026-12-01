@@ -11,7 +11,7 @@
 
   // Elements whose text other scripts rewrite, or that have their own motion
   var SKIP = '#keynotes-heading, #knPill, #knSub, .pw-kn-visual, .pw-kn-gl, .pw-kn-float, script, style, svg *';
-  var ITEMS = 'h3, p, li, article, form, .pw-kn-card, .cred, .trust-item, img, .pw-btn-light, .pw-card-link, .pw-kn-bottom-bar, .pw-footer a, .pw-footer .brand';
+  var ITEMS = 'h3, p, li, article, form, .pw-kn-card, .cred, img, .pw-btn-light, .pw-card-link, .pw-kn-bottom-bar, .pw-footer a, .pw-footer .brand';
 
   function splitWords(el) {
     if (el.dataset.mSplit) return;
@@ -46,7 +46,7 @@
     });
     var picked = [];
     sec.querySelectorAll(ITEMS + ', [class*="eyebrow"], #keynotes-heading, #knPill, #knSub').forEach(function (el) {
-      if (el.closest('.pw-kn-gl') || el.closest('.m-split')) return;
+      if (el.closest('.pw-kn-gl') || el.closest('.m-split') || el.closest('.trust-track')) return;
       if (picked.some(function (p) { return p.contains(el); })) return;
       picked.push(el);
     });
